@@ -1,13 +1,15 @@
-/* Cultural Fest 2026 - Group B10 | Glassmorphism + Brutalist Block Theme */
+
 :root {
-  --bg-dark: #09090b;
-  --glass-bg: rgba(24, 24, 27, 0.65);
+  --bg-dark: #111113;
+  --grid-line: rgba(255, 255, 255, 0.045);
+  --glass-bg: rgba(26, 26, 29, 0.78);
   --glass-border: rgba(255, 255, 255, 0.14);
-  --brand: #6366f1;
-  --accent: #f59e0b;
-  --neon: #10b981;
+  --brand: #34d399;        /* Soothing Sage / Mint */
+  --brand-soft: rgba(52, 211, 153, 0.16);
+  --accent: #f59e0b;       /* Warm Amber for high-priority CTAs */
+  --neon: #34d399;
   --danger: #ef4444;
-  --text-main: #fafafa;
+  --text-main: #f4f4f5;
   --text-muted: #a1a1aa;
   --block-shadow: 5px 5px 0px #000000;
 }
@@ -21,11 +23,11 @@
 body {
   font-family: system-ui, -apple-system, sans-serif;
   background-color: var(--bg-dark);
+  /* Crisp architectural grid + subtle dot-matrix canvas (no color gradients) */
   background-image:
-    radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.22), transparent 40%),
-    radial-gradient(circle at 85% 30%, rgba(245, 158, 11, 0.16), transparent 40%),
-    radial-gradient(circle at 50% 85%, rgba(16, 185, 129, 0.14), transparent 45%);
-  background-attachment: fixed;
+    linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+  background-size: 36px 36px;
   color: var(--text-main);
   line-height: 1.6;
   min-height: 100vh;
@@ -55,9 +57,9 @@ header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: rgba(9, 9, 11, 0.82);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+  background: rgba(17, 17, 19, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border-bottom: 2px solid var(--glass-border);
 }
 
@@ -97,16 +99,17 @@ nav a {
   font-size: 0.9rem;
   font-weight: 600;
   border: 1.5px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.04);
-  transition: transform 0.15s ease, background 0.15s ease;
+  background: rgba(255, 255, 255, 0.03);
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
 }
 
 nav a:hover,
 nav a:focus-visible,
 nav a.active {
   background: var(--brand);
-  border-color: #fff;
-  color: #fff;
+  border-color: #000;
+  color: #09090b;
+  font-weight: 700;
   transform: translate(-2px, -2px);
   box-shadow: 3px 3px 0px #000;
 }
@@ -120,11 +123,17 @@ main {
 /* Glass + Brutalist Block Card */
 .glass-block {
   background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 2px solid var(--glass-border);
   box-shadow: var(--block-shadow);
   padding: 1.5rem;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+
+.cards .glass-block:hover {
+  border-color: var(--brand);
+  transform: translate(-2px, -2px);
 }
 
 .hero {
@@ -135,14 +144,15 @@ main {
 
 .eyebrow {
   display: inline-block;
-  background: rgba(99, 102, 241, 0.2);
+  background: var(--brand-soft);
   border: 1.5px solid var(--brand);
-  color: #c7d2fe;
+  color: var(--brand);
   font-size: 0.8rem;
   font-weight: 700;
   padding: 0.25rem 0.65rem;
   margin-bottom: 0.85rem;
   text-transform: uppercase;
+  letter-spacing: 0.03em;
 }
 
 h1 {
@@ -182,26 +192,25 @@ h3 {
   padding: 0.7rem 1.25rem;
   font-weight: 700;
   font-size: 0.95rem;
-  border: 2px solid #fff;
+  border: 2px solid #000;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .btn-primary {
   background: var(--brand);
-  color: #fff;
+  color: #09090b;
   box-shadow: 4px 4px 0px #000;
 }
 
 .btn-accent {
   background: var(--accent);
-  color: #000;
-  border-color: #000;
-  box-shadow: 4px 4px 0px #fff;
+  color: #09090b;
+  box-shadow: 4px 4px 0px #f4f4f5;
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(255, 255, 255, 0.05);
   color: var(--text-main);
   border-color: var(--glass-border);
 }
@@ -220,7 +229,7 @@ h3 {
 }
 
 .time-box {
-  background: rgba(0, 0, 0, 0.45);
+  background: #18181b;
   border: 1.5px solid var(--glass-border);
   padding: 0.75rem 0.5rem;
   text-align: center;
@@ -252,7 +261,8 @@ h3 {
   font-weight: 700;
   padding: 0.2rem 0.55rem;
   border: 1px solid var(--glass-border);
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--brand);
   margin-bottom: 0.65rem;
   text-transform: uppercase;
 }
@@ -280,7 +290,7 @@ h3 {
 }
 
 .pill {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.04);
   color: var(--text-main);
   border: 1.5px solid var(--glass-border);
   padding: 0.45rem 0.9rem;
@@ -292,7 +302,7 @@ h3 {
   background: var(--accent);
   color: #000;
   border-color: #000;
-  box-shadow: 3px 3px 0px #fff;
+  box-shadow: 3px 3px 0px #f4f4f5;
 }
 
 /* Events Table */
@@ -300,7 +310,7 @@ h3 {
   overflow-x: auto;
   border: 2px solid var(--glass-border);
   background: var(--glass-bg);
-  backdrop-filter: blur(14px);
+  backdrop-filter: blur(12px);
 }
 
 table {
@@ -316,14 +326,15 @@ th, td {
 }
 
 th {
-  background: rgba(99, 102, 241, 0.22);
+  background: #1f1f23;
+  color: var(--brand);
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
 
 tr:hover td {
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
 }
 
 /* Forms */
@@ -351,7 +362,7 @@ label {
 input, select, textarea {
   width: 100%;
   padding: 0.75rem 0.85rem;
-  background: rgba(0, 0, 0, 0.55);
+  background: #18181b;
   border: 2px solid var(--glass-border);
   color: var(--text-main);
   font-family: inherit;
@@ -360,7 +371,7 @@ input, select, textarea {
 
 input:focus, select:focus, textarea:focus {
   outline: none;
-  border-color: var(--accent);
+  border-color: var(--brand);
 }
 
 .error-msg {
@@ -373,7 +384,7 @@ input:focus, select:focus, textarea:focus {
   margin-top: 1.25rem;
   padding: 1rem;
   border: 2px solid var(--neon);
-  background: rgba(16, 185, 129, 0.15);
+  background: var(--brand-soft);
   display: none;
 }
 
@@ -425,7 +436,7 @@ input:focus, select:focus, textarea:focus {
 /* Footer */
 footer {
   border-top: 2px solid var(--glass-border);
-  background: rgba(9, 9, 11, 0.9);
+  background: #111113;
   padding: 1.5rem 0;
   font-size: 0.88rem;
   color: var(--text-muted);
